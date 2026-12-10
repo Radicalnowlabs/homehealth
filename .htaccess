@@ -1,0 +1,13 @@
+ #AuthUserFile /var/www/homehealth/.htpasswd
+# AuthName "index.php"
+# AuthType Basic
+# <Files "index.php">
+#   require valid-user
+# </Files> 
+AuthType Basic
+AuthName "restricted area"
+AuthUserFile /var/www/homehealth/.htpasswd 
+#AuthUserFile /srv/www/ffb.tryradical.com/public_html/.htpasswd
+<Files index.php>
+require valid-user
+</Files>

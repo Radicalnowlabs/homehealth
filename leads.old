@@ -1,0 +1,25 @@
+<?php
+
+$link = mysql_connect('localhost', 'root', 'root');
+if (!$link) {
+    die('Not connected : ' . mysql_error());
+}
+
+// make foo the current db
+$db_selected = mysql_select_db('homehealth', $link);
+if (!$db_selected) {
+    die ('Can\'t use foo : ' . mysql_error());
+}else {
+	//echo "connnected";
+}
+
+$name = $_GET['name'];
+$email = $_GET['email'];
+$phone = $_GET['mobile'];
+$locality = $_GET['locality']."-".$_GET['city'];
+$type = $_GET['leadType']."-".$_GET['ref'];
+
+
+$sql = "INSERT INTO `leads`(`name`, `phone`, `email`, `locality`, `city`) VALUES ('$name','$phone','$email','$locality','$type')";
+mysql_query($sql);
+?>
